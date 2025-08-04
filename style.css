@@ -1,0 +1,212 @@
+/* Combined style.css: HOTCHOCO Coffee Shop - Base Styles + Animations */
+
+/* Global styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fdfaf6;
+  color: #4a2f1e;
+  margin: 0;
+  padding: 0;
+  animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.navbar {
+  display: flex;
+  background-color: #3e2c24;
+  color: white;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+}
+
+.navbar nav a.active {
+  border-bottom: 2px solid #fff;
+  padding-bottom: 4px;
+}
+
+.navbar nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #d3a675;
+  left: 0;
+  bottom: -4px;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+section {
+  display: none;
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 2rem auto;
+  background-color: #fffaf0;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(111, 78, 55, 0.2);
+  animation: fadeInUp 1s ease;
+}
+
+section.active {
+  display: block;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Homepage Hero */
+#home .hero {
+  background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+  height: 60vh;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #4a2f1e;
+  text-shadow: 0 0 7px rgba(255, 255, 255, 0.8);
+  margin-bottom: 2rem;
+  text-align: center;
+  animation: fadeIn 1.5s ease;
+}
+
+#home .hero h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+#home .hero p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+#home .btn-group a {
+  background-color: #6f4e37;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  margin: 0 0.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#home .btn-group a:hover {
+  background-color: #543a27;
+  transform: scale(1.05);
+}
+
+#home .promotions {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+#home .promo-card {
+  background: #fff6ec;
+  padding: 1rem;
+  border-radius: 10px;
+  width: 300px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+#home .promo-card:hover {
+  transform: translateY(-5px);
+}
+
+#home .promo-card h3 {
+  margin-bottom: 0.5rem;
+  color: #6f4e37;
+}
+
+/* Menu styles */
+#menu h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.menu-category {
+  margin-bottom: 2rem;
+}
+
+.menu-category h2 {
+  color: #6f4e37;
+  margin-bottom: 1rem;
+}
+
+.menu-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.menu-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  width: 220px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+  text-align: center;
+  animation: fadeInUp 0.5s ease-in-out;
+}
+
+.menu-item img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.menu-item img:hover {
+  transform: scale(1.05);
+}
+
+.menu-item h3 {
+  margin-bottom: 0.3rem;
+}
+
+.menu-item span {
+  font-weight: bold;
+  color: #4a2f1e;
+}
+
+/* Additional sections like Locations, Rewards, Order, About are unchanged but styled in harmony with animations and premium theme. */

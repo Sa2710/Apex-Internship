@@ -1,638 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HOTCHOCO Coffee Shop</title>
-  <style>
-    /* Global styles */
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #fdfaf6;
-      color: #4a2f1e;
-      margin: 0;
-      padding: 0;
-    }
-    .navbar {
-      display: flex;
-      background-color: #3e2c24;
-      color: white;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 2rem;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-    .navbar .logo {
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
-    .navbar nav a {
-      color: white;
-      margin-left: 20px;
-      text-decoration: none;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .navbar nav a.active {
-      border-bottom: 2px solid #fff;
-      padding-bottom: 4px;
-    }
-
-    section {
-      display: none;
-      padding: 2rem;
-      max-width: 1000px;
-      margin: 2rem auto;
-      background-color: #fffaf0;
-      border-radius: 10px;
-      box-shadow: 0 0 15px rgba(111, 78, 55, 0.2);
-    }
-    section.active {
-      display: block;
-    }
-
-    /* Homepage Hero */
-    #home .hero {
-      background: url('https://img.freepik.com/premium-photo/coffee-shop-with-sign-it-that-says-coffee_902338-12220.jpg') center/cover no-repeat;
-      height: 60vh;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: #4a2f1e;
-      text-shadow: 0 0 7px rgba(255, 255, 255, 0.8);
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-    #home .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 0.5rem;
-    }
-    #home .hero p {
-      font-size: 1.2rem;
-      margin-bottom: 1.5rem;
-    }
-    #home .btn-group a {
-      background-color: #6f4e37;
-      color: white;
-      padding: 0.8rem 1.5rem;
-      margin: 0 0.5rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: background-color 0.3s ease;
-    }
-    #home .btn-group a:hover {
-      background-color: #543a27;
-    }
-    #home .promotions {
-      display: flex;
-      justify-content: space-around;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    #home .promo-card {
-      background: #fff6ec;
-      padding: 1rem;
-      border-radius: 10px;
-      width: 300px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      text-align: center;
-    }
-    #home .promo-card h3 {
-      margin-bottom: 0.5rem;
-      color: #6f4e37;
-    }
-
-    /* Menu styles */
-    #menu h1 {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-    .menu-category {
-      margin-bottom: 2rem;
-    }
-    .menu-category h2 {
-      color: #6f4e37;
-      margin-bottom: 1rem;
-    }
-    .menu-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      justify-content: center;
-    }
-    .menu-item {
-      background: #fff;
-      border-radius: 10px;
-      padding: 1rem;
-      width: 220px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.08);
-      text-align: center;
-    }
-    .menu-item img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 0.5rem;
-    }
-    .menu-item h3 {
-      margin-bottom: 0.3rem;
-    }
-    .menu-item span {
-      font-weight: bold;
-      color: #4a2f1e;
-    }
-
-    /* Store Locator */
-    #locations h1 {
-      text-align: center;
-      margin-bottom: 1rem;
-      color: #6f4e37;
-    }
-    #map {
-      width: 100%;
-      height: 400px;
-      border-radius: 10px;
-      margin-bottom: 1rem;
-      box-shadow: 0 0 15px rgba(0,0,0,0.1);
-    }
-    .store-info {
-      max-width: 600px;
-      margin: 0 auto;
-      text-align: center;
-      color: #4a2f1e;
-    }
-    .store-info p {
-      margin: 0.3rem 0;
-    }
-    .store-info a.btn {
-      display: inline-block;
-      margin-top: 1rem;
-      background-color: #6f4e37;
-      color: white;
-      padding: 0.8rem 2rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .store-info a.btn:hover {
-      background-color: #543a27;
-    }
-
-    /* Rewards */
-    #rewards {
-      text-align: center;
-      color: #4a2f1e;
-    }
-    #rewards h1 {
-      color: #6f4e37;
-      margin-bottom: 1rem;
-    }
-    #rewards p {
-      font-size: 1.2rem;
-      margin-bottom: 2rem;
-    }
-    .benefits-list {
-      list-style: none;
-      max-width: 600px;
-      margin: 0 auto 2rem auto;
-      padding: 0;
-      text-align: left;
-    }
-    .benefits-list li {
-      margin-bottom: 1rem;
-      font-size: 1.1rem;
-      position: relative;
-      padding-left: 25px;
-    }
-    .benefits-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #6f4e37;
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-    .btn-group {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-    }
-    .btn-group a {
-      background-color: #6f4e37;
-      color: white;
-      padding: 0.8rem 2rem;
-      border-radius: 6px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.3s ease;
-    }
-    .btn-group a:hover {
-      background-color: #543a27;
-    }
-
-    /* Order */
-    #order h1 {
-      text-align: center;
-      color: #6f4e37;
-      margin-bottom: 1.5rem;
-    }
-    #order form {
-      max-width: 600px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    #order label {
-      font-weight: 600;
-      color: #4a2f1e;
-    }
-    #order select,
-    #order input[type="number"] {
-      padding: 0.5rem;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      font-size: 1rem;
-    }
-    #order .btn-submit {
-      background-color: #6f4e37;
-      color: white;
-      border: none;
-      padding: 0.8rem 2rem;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-      margin-top: 1rem;
-    }
-    #order .btn-submit:hover {
-      background-color: #543a27;
-    }
-    #orderSummary {
-      background: #fff6dc;
-      padding: 1rem;
-      border-radius: 10px;
-      margin-top: 1.5rem;
-      color: #4a2f1e;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* About */
-    #about h1 {
-      text-align: center;
-      color: #6f4e37;
-      margin-bottom: 1.5rem;
-    }
-    #about p, #about ul {
-      max-width: 700px;
-      margin: 0 auto 1rem auto;
-      font-size: 1.1rem;
-      line-height: 1.6;
-      color: #4a2f1e;
-    }
-    #about ul {
-      list-style-type: square;
-      padding-left: 1.5rem;
-    }
-    #about ul li {
-      margin-bottom: 0.8rem;
-      font-weight: 600;
-    }
-    .timeline {
-      max-width: 700px;
-      margin: 2rem auto 3rem auto;
-      border-left: 3px solid #6f4e37;
-      padding-left: 1rem;
-      color: #4a2f1e;
-    }
-    .timeline-event {
-      margin-bottom: 1.5rem;
-    }
-    .timeline-event h3 {
-      margin: 0;
-      color: #6f4e37;
-      font-weight: 700;
-    }
-    .timeline-event p {
-      margin-top: 0.3rem;
-      margin-left: 0.5rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 700px) {
-      .menu-grid {
-        flex-direction: column;
-        align-items: center;
-      }
-      #home .promotions {
-        flex-direction: column;
-        align-items: center;
-      }
-    }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Health Check — Daily Habits (Stable)</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <header class="navbar">
-    <div class="logo">HOTCHOCO ☕</div>
-    <nav>
-      <a href="#" class="nav-link active" data-section="home">Home</a>
-      <a href="#" class="nav-link" data-section="menu">Menu</a>
-      <a href="#" class="nav-link" data-section="locations">Locations</a>
-      <a href="#" class="nav-link" data-section="rewards">Rewards</a>
-      <a href="#" class="nav-link" data-section="order">Order</a>
-      <a href="#" class="nav-link" data-section="about">About</a>
-    </nav>
-  </header>
-
-  <!-- Home Section -->
-  <section id="home" class="active">
-    <div class="hero">
-      <h1> HOTCHOCO</h1>
-      <p>Your Daily Dose of Delight</p>
-      <div class="btn-group">
-        <a href="#" class="btn" data-nav="menu">View Menu</a>
-        <a href="#" class="btn" data-nav="order">Order Now</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Health Check</h1>
+        <p class="muted">Daily habit checklist & streak tracker</p>
       </div>
-    </div>
 
-    <div class="promotions">
-      <div class="promo-card">
-        <h3>☀️ Summer Iced Latte</h3>
-        <p>Cool off with 20% off our newest iced latte!</p>
-      </div>
-      <div class="promo-card">
-        <h3>🧁 Free Muffin Mondays</h3>
-        <p>Get a muffin free with any large drink on Mondays.</p>
-      </div>
-      <div class="promo-card">
-        <h3>🎃 Pumpkin Cold Brew</h3>
-        <p>Limited time spiced pumpkin cold brew. Try it now!</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Menu Section -->
-  <section id="menu">
-    <h1>Our Menu</h1>
-
-    <div class="menu-category">
-      <h2>Espresso Beverages</h2>
-      <div class="menu-grid">
-        <div class="menu-item">
-          <img src="https://images.unsplash.com/photo-1669872484166-e11b9638b50e?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YW1lcmljYW5vJTIwY29mZmVlfGVufDB8fDB8fHww" alt="Caffè Americano">
-          <h3>Caffè Americano</h3>
-          <p>Rich espresso topped with hot water.</p>
-          <span>₹150</span>
+      <div class="top-controls">
+        <div class="counters">
+          <div class="progress-wrap">
+            <div id="progressBar" class="progress-bar"><div id="progressFill"></div></div>
+            <div id="progressText">0%</div>
+          </div>
+          <div class="streak">🔥 Streak: <span id="streakCount">0</span> days</div>
         </div>
-        <div class="menu-item">
-          <img src="https://primulaproducts.com/cdn/shop/articles/MicrosoftTeams-image_777x.png?v=1721058565" alt="Caramel Macchiato">
-          <h3>Caramel Macchiato</h3>
-          <p>Vanilla, steamed milk, espresso, caramel drizzle.</p>
-          <span>₹190</span>
+
+        <div class="actions">
+          <button id="themeToggle" class="btn ghost">Dark</button>
+          <button id="exportBtn" class="btn ghost">Export</button>
         </div>
       </div>
-    </div>
+    </header>
 
-    <div class="menu-category">
-      <h2>Cold Brews</h2>
-      <div class="menu-grid">
-        <div class="menu-item">
-          <img src="https://i0.wp.com/melscoffeetravels.com/wp-content/uploads/2023/10/IMG_1565-scaled.jpg?fit=2560%2C1706&ssl=1" alt="Nitro Cold Brew">
-          <h3>Nitro Cold Brew</h3>
-          <p>Smooth nitrogen-infused cold brew.</p>
-          <span>₹210</span>
+    <main class="main-grid">
+      <!-- LEFT: Add & Filters -->
+      <aside class="panel">
+        <section class="card">
+          <h2>Add / Edit Habit</h2>
+          <form id="addForm">
+            <input type="hidden" id="editId" />
+
+            <label for="title">Task / Habit *</label>
+            <input id="title" required placeholder="Drink water / Morning walk" />
+
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="Essential">Essential</option>
+              <option value="Optional">Optional</option>
+            </select>
+
+            <div class="form-row">
+              <button class="btn" type="submit">Save</button>
+              <button class="btn ghost" type="button" id="clearForm">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Filters</h2>
+          <label>Show</label>
+          <select id="filterView">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="essential">Essential</option>
+            <option value="optional">Optional</option>
+          </select>
+
+          <label>Search</label>
+          <input id="search" placeholder="Search habit..." />
+
+          <div style="margin-top:10px;display:flex;gap:8px;">
+            <button id="clearCompleted" class="btn ghost">Clear Completed</button>
+            <button id="resetDay" class="btn ghost">Reset Day</button>
+          </div>
+        </section>
+
+        <section class="card small muted">
+          <strong>Tip:</strong> This version is simplified and stable. Refreshing will keep today's data.
+        </section>
+      </aside>
+
+      <!-- RIGHT: Task list -->
+      <section class="content">
+        <h2>Today's Habits — <span id="todayLabel"></span></h2>
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+  </div>
+
+  <template id="taskTpl">
+    <li class="task">
+      <div class="left">
+        <input type="checkbox" class="chk" />
+        <div class="meta">
+          <div class="title"></div>
+          <div class="sub small muted"></div>
         </div>
       </div>
-    </div>
-
-    <div class="menu-category">
-      <h2>Snacks</h2>
-      <div class="menu-grid">
-        <div class="menu-item">
-          <img src="https://cdn.pixabay.com/photo/2024/04/13/11/29/muffins-8693748_1280.jpg" alt="Chocolate Muffin">
-          <h3>Chocolate Muffin</h3>
-          <p>Decadent muffin with gooey chocolate center.</p>
-          <span>₹90</span>
-        </div>
-        <div class="menu-item">
-          <img src="https://urbanfarmandkitchen.com/wp-content/uploads/2023/11/arayes-meat-stuffed-pitas-5.jpg" alt="Spinach & Cheese Pocket">
-          <h3>Spinach & Cheese Pocket</h3>
-          <p>Crispy pastry stuffed with creamy spinach.</p>
-          <span>₹110</span>
-        </div>
+      <div class="right">
+        <button class="btn icon edit" title="Edit">✎</button>
+        <button class="btn icon del" title="Delete">🗑</button>
       </div>
-    </div>
+    </li>
+  </template>
 
-    <div class="menu-category">
-      <h2>Seasonal Specials</h2>
-      <div class="menu-grid">
-        <div class="menu-item">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVnsoN4H5aPG3a0CArVMdjjHZzhq-53XVppQ&s" alt="Pumpkin Spiced Latte">
-          <h3>Pumpkin Spiced Latte</h3>
-          <p>Fall favorite with cinnamon and nutmeg.</p>
-          <span>₹200</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Locations Section -->
-  <section id="locations">
-    <h1>Our Anna Nagar Store</h1>
-    <iframe
-  width="100%"
-  height="400"
-  frameborder="0"
-  scrolling="no"
-  marginheight="0"
-  marginwidth="0"
-  src="https://www.openstreetmap.org/export/embed.html?bbox=80.208%2C13.073%2C80.212%2C13.076&layer=mapnik&marker=13.0748%2C80.2103"
-  style="border-radius:10px; box-shadow: 0 0 15px rgba(0,0,0,0.1);">
-</iframe>
-
-    <div class="store-info">
-      <p><strong>Address:</strong> 252, 18th Street, N Block, Anna Nagar East, Chennai - 600102</p>
-      <p><strong>Contact:</strong> +91 9345682113 </p>
-      <p><strong>Hours:</strong> Mon–Sun: 8:00 AM – 10:00 PM</p>
-      <a href="https://www.google.com/maps/dir/?api=1&destination=38,21st+Street,L+Block,Anna+Nagar+East,Chennai+600102" target="_blank" class="btn">Get Directions</a>
-    </div>
-  </section>
-
-  <!-- Rewards Section -->
-  <section id="rewards">
-    <h1>Join HOTCHOCO Rewards</h1>
-    <p>Earn points, enjoy exclusive offers, and sip your way to free drinks!</p>
-    <ul class="benefits-list">
-      <li>Earn 1 point for every ₹100 spent.</li>
-      <li>Redeem points for free drinks and snacks.</li>
-      <li>Birthday treats & special discounts.</li>
-      <li>Early access to seasonal specials.</li>
-      <li>Member-only events and giveaways.</li>
-    </ul>
-    <div class="btn-group">
-    </div>
-  </section>
-
-  <!-- Order Section -->
-  <section id="order">
-    <h1>Order Your Favorite Coffee</h1>
-    <form id="orderForm">
-      <label for="drink">Select Drink:</label>
-      <select id="drink" name="drink" required>
-        <option value="" disabled selected>Select a drink</option>
-        <option value="Caffè Americano">Caffè Americano</option>
-        <option value="Caramel Macchiato">Caramel Macchiato</option>
-        <option value="Nitro Cold Brew">Nitro Cold Brew</option>
-        <option value="Pumpkin Spiced Latte">Pumpkin Spiced Latte</option>
-      </select>
-
-      <label for="size">Size:</label>
-      <select id="size" name="size" required>
-        <option value="" disabled selected>Select size</option>
-        <option value="Small">Small</option>
-        <option value="Medium">Medium</option>
-        <option value="Large">Large</option>
-      </select>
-
-      <label for="milk">Milk Option:</label>
-      <select id="milk" name="milk" required>
-        <option value="" disabled selected>Select milk</option>
-        <option value="Whole">Whole</option>
-        <option value="Skimmed">Skimmed</option>
-        <option value="Soy">Soy</option>
-        <option value="Almond">Almond</option>
-        <option value="Oat">Oat</option>
-      </select>
-
-      <label for="quantity">Quantity:</label>
-      <input type="number" id="quantity" name="quantity" min="1" value="1" required />
-
-      <button type="submit" class="btn-submit">Place Order</button>
-    </form>
-    <div id="orderSummary"></div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about">
-    <h1>About HOTCHOCO</h1>
-    <p>HOTCHOCO began as a small dream in 2015, aiming to bring rich coffee experiences and warm smiles to our customers. Over the years, we've grown into a beloved neighborhood spot in Chennai.</p>
-    <p>Our commitment:</p>
-    <ul>
-      <li>Using the freshest, ethically sourced coffee beans</li>
-      <li>Crafting every cup with passion and care</li>
-      <li>Creating a welcoming space for all coffee lovers</li>
-    </ul>
-
-    <div class="timeline">
-      <div class="timeline-event">
-        <h3>2015 - Founded</h3>
-        <p>First store opened in Anna Nagar, Chennai.</p>
-      </div>
-      <div class="timeline-event">
-        <h3>2018 - Expanded Menu</h3>
-        <p>Introduced seasonal specials and bakery items.</p>
-      </div>
-      <div class="timeline-event">
-        <h3>2022 - Launched Rewards Program</h3>
-        <p>Started HOTCHOCO Rewards to thank our loyal customers.</p>
-      </div>
-      <p> email:hotchoco@gmail.com / owner.no:8148584029 </p>
-    </div>
-  </section>
-
-  <script>
-    // Navigation switching
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('section');
-
-    navLinks.forEach(link => {
-      link.addEventListener('click', e => {
-        e.preventDefault();
-        const target = link.getAttribute('data-section');
-
-        // Remove active from all nav and sections
-        navLinks.forEach(n => n.classList.remove('active'));
-        sections.forEach(s => s.classList.remove('active'));
-
-        // Add active to clicked nav and matching section
-        link.classList.add('active');
-        document.getElementById(target).classList.add('active');
-      });
-    });
-
-    // Hero button navigation
-    document.querySelectorAll('#home .btn-group a').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        const navTo = btn.getAttribute('data-nav');
-        document.querySelector(`.nav-link[data-section="${navTo}"]`).click();
-
-      });
-    });
-
-    // Order form handling
-    const orderForm = document.getElementById('orderForm');
-    const orderSummary = document.getElementById('orderSummary');
-
-    orderForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const drink = orderForm.drink.value;
-      const size = orderForm.size.value;
-      const milk = orderForm.milk.value;
-      const quantity = parseInt(orderForm.quantity.value);
-
-      let basePrice = 0;
-      switch(drink) {
-        case 'Caffè Americano': basePrice = 150; break;
-        case 'Caramel Macchiato': basePrice = 190; break;
-        case 'Nitro Cold Brew': basePrice = 210; break;
-        case 'Pumpkin Spiced Latte': basePrice = 200; break;
-      }
-      let sizeMultiplier = 1;
-      if (size === 'Medium') sizeMultiplier = 1.2;
-      else if (size === 'Large') sizeMultiplier = 1.5;
-
-      const totalPrice = basePrice * sizeMultiplier * quantity;
-
-      orderSummary.innerHTML = `
-        <h3>Order Summary</h3>
-        <p><strong>Drink:</strong> ${drink}</p>
-        <p><strong>Size:</strong> ${size}</p>
-        <p><strong>Milk:</strong> ${milk}</p>
-        <p><strong>Quantity:</strong> ${quantity}</p>
-        <p><strong>Total Price:</strong> ₹${totalPrice.toFixed(2)}</p>
-        <p>Thank you for ordering with HOTCHOCO!</p>
-      `;
-    });
-
-    // Google Maps Embed for Locations Section
-    function initMap() {
-      const location = { lat: 13.0748, lng: 80.2103 }; // Anna Nagar Chennai coordinates
-      const map = new google.maps.Map(document.getElementById('map'), {
-        zoom: 15,
-        center: location,
-      });
-      const marker = new google.maps.Marker({
-        position: location,
-        map: map,
-        title: 'HOTCHOCO Anna Nagar Store',
-      });
-    }
-  </script>
-
-  <!-- Google Maps API -->
-  <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap">
-  </script>
-
+  <script src="app.js"></script>
 </body>
 </html>
